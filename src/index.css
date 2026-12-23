@@ -1,0 +1,234 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-serif-body: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-accent: #db2777;
+  --color-accent-hover: #be185d;
+  --color-accent-soft: #3a1228;
+  --color-canvas: #0d0e17;
+  --color-surface: #1e2130;
+  --color-surface-elevated: #25283a;
+  --color-ink: #f4f5f8;
+  --color-muted: #b4bbcb;
+  --color-line: #34384e;
+}
+
+@keyframes rgbFlowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-serif-body);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e845bf;
+    outline-offset: 2px;
+  }
+}
+
+/* 1. Karopapier Background in Pink (#db2979, ~75% fokus) */
+.bg-karo-pink {
+  background-color: #0d0e17;
+  background-image:
+    linear-gradient(to right, rgba(219, 41, 121, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(219, 41, 121, 0.24) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 2. Pastel-Wash ambient watercolor tint (Pink spectrum) */
+.pastel-wash-layer {
+  background:
+    radial-gradient(ellipse 58% 42% at 14% 8%, rgba(232, 69, 191, 0.20), transparent 65%),
+    radial-gradient(ellipse 46% 36% at 88% 18%, rgba(226, 152, 61, 0.14), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 74% 85%, rgba(226, 32, 74, 0.16), transparent 65%),
+    radial-gradient(ellipse 44% 34% at 22% 72%, rgba(215, 38, 110, 0.15), transparent 62%);
+}
+
+/* 3. RGB-Flow border strictly in Pink spectrum (#e845bf, #e2204a, #e2983d, #d7266e) */
+.rgb-flow-surface {
+  position: relative;
+  background:
+    linear-gradient(145deg, rgba(34, 37, 52, 0.96), rgba(24, 26, 38, 0.96)) padding-box,
+    linear-gradient(118deg, #e845bf 0%, #e2204a 34%, #e2983d 68%, #d7266e 100%) border-box;
+  border: 1.5px solid transparent;
+}
+
+.rgb-flow-header {
+  background:
+    linear-gradient(90deg, rgba(22, 24, 36, 0.94), rgba(29, 25, 42, 0.94)) padding-box,
+    linear-gradient(100deg, #e845bf, #d7266e, #e2983d, #e2204a, #e845bf) border-box;
+  border: 1.5px solid transparent;
+  background-size: 100% 100%, 240% 240%;
+  animation: rgbFlowShift 9s ease-in-out infinite;
+}
+
+.rgb-flow-frame {
+  background:
+    linear-gradient(#0d0e17, #0d0e17) padding-box,
+    linear-gradient(120deg, #e845bf, #e2204a, #e2983d, #d7266e, #e845bf) border-box;
+  border: 2px solid transparent;
+  background-size: 100% 100%, 260% 260%;
+  animation: rgbFlowShift 11s ease-in-out infinite;
+}
+
+/* 4. Neon-Glow + Offset Hard Brutalist Shadow combined cleanly */
+.neon-brutalist-card {
+  box-shadow:
+    5px 5px 0px rgba(215, 38, 110, 0.56),
+    0 0 16px rgba(232, 69, 191, 0.25);
+}
+
+.neon-brutalist-card:hover {
+  box-shadow:
+    6px 6px 0px rgba(232, 69, 191, 0.78),
+    0 0 22px rgba(226, 152, 61, 0.28);
+}
+
+.neon-glow-soft {
+  box-shadow: 0 0 16px rgba(232, 69, 191, 0.26);
+}
+
+/* 5. Y2K Glossy Pink Primary Button with subtle offset shadow & neon halo */
+.y2k-gloss-btn {
+  background: linear-gradient(180deg, #f052a1 0%, #db2777 52%, #be185d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    3px 3px 0px rgba(131, 24, 67, 0.9),
+    0 0 16px rgba(232, 69, 191, 0.4);
+}
+
+.y2k-gloss-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #f472b6 0%, #e11d74 52%, #c2185b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    4px 4px 0px rgba(131, 24, 67, 0.95),
+    0 0 22px rgba(232, 69, 191, 0.55);
+}
+
+/* Dark ghost/secondary button matching preview "Mehr über mich" */
+.dark-neon-btn {
+  background:
+    linear-gradient(145deg, #25283a, #1d2030) padding-box,
+    linear-gradient(115deg, #e845bf, #e2983d, #d7266e) border-box;
+  border: 1.5px solid transparent;
+  box-shadow:
+    3px 3px 0px rgba(215, 38, 110, 0.42),
+    0 0 12px rgba(226, 152, 61, 0.2);
+}
+
+.dark-neon-btn:hover:not(:disabled) {
+  box-shadow:
+    4px 4px 0px rgba(232, 69, 191, 0.65),
+    0 0 18px rgba(232, 69, 191, 0.34);
+}
+
+/* 6. Groovy / Magazine Italic Display Headline */
+.headline-editorial-italic {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(232, 69, 191, 0.28);
+}
+
+/* Stationery paper patterns inside DIN A5 Page Editor (always stay crisp!) */
+.paper-dots {
+  background-image: radial-gradient(rgba(24, 27, 34, 0.16) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.paper-lined {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 27px,
+    rgba(24, 27, 34, 0.1) 28px
+  );
+  background-size: 100% 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body,
+  html,
+  .bg-karo-pink {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #181b22 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-stage {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .print-page-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    transform: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
