@@ -137,15 +137,17 @@ export function PdfViewerModal({ item, onClose }: PdfViewerModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-[#181B22]/85 text-white backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col bg-[#090912]/95 text-white"
       role="dialog"
       aria-modal="true"
       aria-label={`PDF-Ansicht: ${item.name}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#181B22] px-4 py-3 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 bg-[#161826] px-4 py-3 sm:px-6">
         <div className="min-w-0">
-          <h2 className="truncate font-display text-lg font-bold">{item.name}</h2>
-          <p className="text-xs text-white/70">
+          <h2 className="truncate font-display text-lg font-light italic text-white">
+            {item.name}
+          </h2>
+          <p className="font-sans text-xs text-[#C2C8D6]">
             {numPages > 0 ? `Seite ${pageNumber} von ${numPages}` : 'PDF-Dokument'}
           </p>
         </div>
@@ -186,7 +188,7 @@ export function PdfViewerModal({ item, onClose }: PdfViewerModalProps) {
             type="button"
             onClick={onClose}
             aria-label="PDF-Ansicht schließen"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 hover:bg-white/25"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white hover:bg-[#DB2777]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -195,15 +197,15 @@ export function PdfViewerModal({ item, onClose }: PdfViewerModalProps) {
 
       <div className="flex min-h-0 flex-1 items-start justify-center overflow-auto p-4 sm:p-8">
         {loading && (
-          <p className="mt-16 text-sm text-white/80">PDF wird geladen…</p>
+          <p className="mt-16 text-sm text-[#C2C8D6]">PDF wird geladen…</p>
         )}
         {!loading && error && (
-          <div className="mt-12 max-w-md rounded-2xl border border-white/15 bg-white/10 p-6 text-center">
+          <div className="rgb-flow-surface mt-12 max-w-md rounded-2xl p-6 text-center">
             <p className="text-sm text-white">{error}</p>
             <a
               href={item.dataUrl}
               download={item.name.endsWith('.pdf') ? item.name : `${item.name}.pdf`}
-              className="mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#D6336C] px-4 py-2 text-sm font-semibold text-white"
+              className="y2k-gloss-btn mt-4 inline-flex min-h-[40px] items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white"
             >
               <Download className="h-4 w-4" />
               <span>PDF herunterladen</span>
@@ -213,30 +215,30 @@ export function PdfViewerModal({ item, onClose }: PdfViewerModalProps) {
         {!loading && !error && (
           <canvas
             ref={canvasRef}
-            className="rounded-lg bg-white shadow-2xl"
+            className="rounded-lg bg-white shadow-[0_0_40px_rgba(232,69,191,0.28)]"
           />
         )}
       </div>
 
       {numPages > 1 && (
-        <div className="flex items-center justify-center gap-4 border-t border-white/10 bg-[#181B22] px-4 py-3">
+        <div className="flex items-center justify-center gap-4 border-t border-white/15 bg-[#161826] px-4 py-3">
           <button
             type="button"
             disabled={pageNumber <= 1}
             onClick={() => setPageNumber((p) => Math.max(1, p - 1))}
-            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/10 px-3.5 py-1.5 text-sm font-medium hover:bg-white/20 disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#454965] bg-[#25283A] px-3.5 py-1.5 text-sm font-medium text-white hover:border-[#E845BF] disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
             <span>Vorherige Seite</span>
           </button>
-          <span className="font-mono text-sm tabular-nums text-white/80">
+          <span className="font-mono text-sm tabular-nums text-[#C2C8D6]">
             {pageNumber} / {numPages}
           </span>
           <button
             type="button"
             disabled={pageNumber >= numPages}
             onClick={() => setPageNumber((p) => Math.min(numPages, p + 1))}
-            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-white/10 px-3.5 py-1.5 text-sm font-medium hover:bg-white/20 disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#454965] bg-[#25283A] px-3.5 py-1.5 text-sm font-medium text-white hover:border-[#E845BF] disabled:opacity-40"
           >
             <span>Nächste Seite</span>
             <ChevronRight className="h-4 w-4" />

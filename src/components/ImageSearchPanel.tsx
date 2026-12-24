@@ -92,7 +92,14 @@ export function ImageSearchPanel({
             <input
               type="search"
               value={inputQuery}
-              onChange={(e) => setInputQuery(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setInputQuery(next);
+                if (next.trim() === '') {
+                  setActiveQuery('');
+                  setLightboxIndex(null);
+                }
+              }}
               placeholder="Bilder suchen, z. B. Katzen, Schloss, Meer, Weltall…"
               aria-label="Bilder suchen"
               className="w-full rounded-full border border-[#454965] bg-[#121420] py-2.5 pr-4 pl-10 text-sm text-white placeholder:text-[#8E95A8] focus:border-[#E845BF] focus:outline-none"
@@ -267,7 +274,7 @@ export function ImageSearchPanel({
       {/* Lightbox (Großansicht) */}
       {lightboxItem && lightboxIndex !== null && (
         <div
-          className="fixed inset-0 z-[60] flex flex-col bg-[#090912]/95 text-white backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex flex-col bg-[#090912]/96 text-white"
           role="dialog"
           aria-modal="true"
           aria-label={`Großansicht: ${lightboxItem.title}`}

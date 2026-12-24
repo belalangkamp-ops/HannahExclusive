@@ -279,17 +279,17 @@ export function PageEditor({
 
   if (!activePage) {
     return (
-      <div className="rounded-2xl border border-dashed border-[#CFD5DF] bg-white p-12 text-center">
-        <p className="font-display text-xl font-bold text-[#181B22]">
+      <div className="rgb-flow-surface rounded-2xl p-12 text-center">
+        <p className="font-display text-2xl font-light italic text-white">
           Noch keine Seite in diesem Bilderbuch
         </p>
-        <p className="mt-2 text-sm text-[#5C6370]">
+        <p className="mt-2 text-sm text-[#C2C8D6]">
           Lege deine erste DIN-A5-Seite an, um Bilder und Text frei anzuordnen.
         </p>
         <button
           type="button"
           onClick={onCreatePage}
-          className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#D6336C] px-5 py-2 text-sm font-semibold text-white hover:bg-[#C2255C]"
+          className="y2k-gloss-btn mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-xl px-5 py-2 text-sm font-semibold text-white"
         >
           <Plus className="h-4 w-4" />
           <span>Erste Seite erstellen</span>

@@ -57,7 +57,7 @@ export function AddMediaModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090912]/78 p-2 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090912]/82 p-2 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-media-title"

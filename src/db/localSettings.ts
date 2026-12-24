@@ -16,23 +16,37 @@ export function loadLocalSettings(): LocalSettings {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<LocalSettings>;
+    const validView =
+      parsed.lastView === 'home' ||
+      parsed.lastView === 'books' ||
+      parsed.lastView === 'book-detail' ||
+      parsed.lastView === 'ideas' ||
+      parsed.lastView === 'colors'
+        ? parsed.lastView
+        : DEFAULT_SETTINGS.lastView;
+    const validSort =
+      parsed.sortBooksBy === 'updated' || parsed.sortBooksBy === 'title'
+        ? parsed.sortBooksBy
+        : DEFAULT_SETTINGS.sortBooksBy;
+
     return {
-      lastView: parsed.lastView ?? DEFAULT_SETTINGS.lastView,
-      activeBookId: parsed.activeBookId ?? null,
+      lastView: validView,
+      activeBookId: typeof parsed.activeBookId === 'string' ? parsed.activeBookId : null,
       defaultFormat: parsed.defaultFormat ?? DEFAULT_SETTINGS.defaultFormat,
-      lastBackupAt: parsed.lastBackupAt ?? null,
-      sortBooksBy: parsed.sortBooksBy ?? 'updated',
+      lastBackupAt: typeof parsed.lastBackupAt === 'string' ? parsed.lastBackupAt : null,
+      sortBooksBy: validSort,
     };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
 }
 
-export function saveLocalSettings(settings: LocalSettings): void {
+export function saveLocalSettings(settings: LocalSettings): boolean {
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    return true;
   } catch {
-    // Ignore storage quota issues for lightweight UI preferences
+    return false;
   }
 }
 
@@ -44,10 +58,11 @@ export function hasBeenSeeded(): boolean {
   }
 }
 
-export function markAsSeeded(): void {
+export function markAsSeeded(): boolean {
   try {
     localStorage.setItem(SEEDED_KEY, 'true');
+    return true;
   } catch {
-    // Ignore
+    return false;
   }
 }

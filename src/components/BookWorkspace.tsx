@@ -388,7 +388,7 @@ export function BookWorkspace({
       {/* Image Großansicht Modal */}
       {viewerImage && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#090912]/94 text-white backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex flex-col bg-[#090912]/95 text-white"
           role="dialog"
           aria-modal="true"
           aria-label={viewerImage.name}

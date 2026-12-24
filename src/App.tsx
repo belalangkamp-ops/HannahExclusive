@@ -84,13 +84,23 @@ export default function App() {
     }
   }, []);
 
-  const updateSettings = useCallback((patch: Partial<LocalSettings>) => {
-    setSettings((prev) => {
-      const next = { ...prev, ...patch };
-      saveLocalSettings(next);
-      return next;
-    });
-  }, []);
+  const [storageWarning, setStorageWarning] = useState('');
+
+  const updateSettings = useCallback(
+    (patch: Partial<LocalSettings>) => {
+      setSettings((prev) => {
+        const next = { ...prev, ...patch };
+        const ok = saveLocalSettings(next);
+        if (!ok) {
+          setStorageWarning(
+            'Einstellungen konnten nicht in localStorage gespeichert werden (Speicher voll oder privat gesperrt).',
+          );
+        }
+        return next;
+      });
+    },
+    [],
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -328,16 +338,24 @@ export default function App() {
 
   const appendMediaItems = async (items: MediaItem[]) => {
     if (!activeBook || items.length === 0) return;
-    await dbApi.saveManyMedia(items);
-    setMedia((prev) => [...prev, ...items]);
+    try {
+      await dbApi.saveManyMedia(items);
+      setMedia((prev) => [...prev, ...items]);
 
-    const firstImg = items.find((m) => m.kind === 'image');
-    if (!activeBook.coverMediaId && firstImg) {
-      await touchBook(activeBook, { coverMediaId: firstImg.id });
-    } else {
-      await touchBook(activeBook);
+      const firstImg = items.find((m) => m.kind === 'image');
+      if (!activeBook.coverMediaId && firstImg) {
+        await touchBook(activeBook, { coverMediaId: firstImg.id });
+      } else {
+        await touchBook(activeBook);
+      }
+      void refreshStorageUsage();
+    } catch {
+      notify(
+        'Dateien konnten nicht lokal gespeichert werden (Browser-Speicher voll?).',
+        'error',
+      );
+      throw new Error('Speichern in IndexedDB fehlgeschlagen.');
     }
-    void refreshStorageUsage();
   };
 
   const handleAddCatalogImages = async (selected: CatalogImage[]) => {
@@ -451,10 +469,14 @@ export default function App() {
       createdAt: now,
       updatedAt: now,
     };
-    await dbApi.savePage(newPage);
-    setPages((prev) => [...prev, newPage]);
-    await touchBook(activeBook);
-    notify(`„${newPage.title}“ angelegt.`, 'success');
+    try {
+      await dbApi.savePage(newPage);
+      setPages((prev) => [...prev, newPage]);
+      await touchBook(activeBook);
+      notify(`„${newPage.title}“ angelegt.`, 'success');
+    } catch {
+      notify('Neue Seite konnte nicht lokal gespeichert werden.', 'error');
+    }
   };
 
   const handleDuplicatePage = async (source: BookPage) => {
@@ -475,16 +497,24 @@ export default function App() {
       createdAt: now,
       updatedAt: now,
     };
-    await dbApi.savePage(clone);
-    setPages((prev) => [...prev, clone]);
-    await touchBook(activeBook);
-    notify(`Seite „${source.title}“ dupliziert.`, 'success');
+    try {
+      await dbApi.savePage(clone);
+      setPages((prev) => [...prev, clone]);
+      await touchBook(activeBook);
+      notify(`Seite „${source.title}“ dupliziert.`, 'success');
+    } catch {
+      notify('Seite konnte nicht kopiert werden.', 'error');
+    }
   };
 
   const handleDeletePage = async (pageId: string) => {
-    await dbApi.deletePage(pageId);
-    setPages((prev) => prev.filter((p) => p.id !== pageId));
-    notify('Seite gelöscht.', 'info');
+    try {
+      await dbApi.deletePage(pageId);
+      setPages((prev) => prev.filter((p) => p.id !== pageId));
+      notify('Seite gelöscht.', 'info');
+    } catch {
+      notify('Seite konnte nicht gelöscht werden.', 'error');
+    }
   };
 
   // Ideas & Palettes
@@ -500,9 +530,13 @@ export default function App() {
   };
 
   const handleDeleteIdea = async (id: string) => {
-    await dbApi.deleteIdea(id);
-    setIdeas((prev) => prev.filter((i) => i.id !== id));
-    notify('Notiz gelöscht.', 'info');
+    try {
+      await dbApi.deleteIdea(id);
+      setIdeas((prev) => prev.filter((i) => i.id !== id));
+      notify('Notiz gelöscht.', 'info');
+    } catch {
+      notify('Notiz konnte nicht gelöscht werden.', 'error');
+    }
   };
 
   const handleSavePalette = (palette: ColorPalette) => {
@@ -513,9 +547,13 @@ export default function App() {
   };
 
   const handleDeletePalette = async (id: string) => {
-    await dbApi.deletePalette(id);
-    setPalettes((prev) => prev.filter((p) => p.id !== id));
-    notify('Palette gelöscht.', 'info');
+    try {
+      await dbApi.deletePalette(id);
+      setPalettes((prev) => prev.filter((p) => p.id !== id));
+      notify('Palette gelöscht.', 'info');
+    } catch {
+      notify('Palette konnte nicht gelöscht werden.', 'error');
+    }
   };
 
   // JSON Backup Export & Import
@@ -640,6 +678,23 @@ export default function App() {
         />
 
         <div className="flex-1">
+          {storageWarning && (
+            <div
+              role="alert"
+              className="mx-auto mt-4 max-w-6xl px-4 sm:px-6 lg:px-8"
+            >
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2204A]/60 bg-[#2C1420] px-4 py-2.5 text-xs text-[#FFD6DF]">
+                <span>{storageWarning}</span>
+                <button
+                  type="button"
+                  onClick={() => setStorageWarning('')}
+                  className="font-semibold underline hover:text-white"
+                >
+                  Ausblenden
+                </button>
+              </div>
+            </div>
+          )}
           {loading ? (
             <div className="mx-auto max-w-6xl px-4 py-20 text-center text-sm text-[#C2C8D6]">
               Deine Sammlung wird geladen…
