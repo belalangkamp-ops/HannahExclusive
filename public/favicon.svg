@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="HannahExclusive Icon">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e845bf" />
+      <stop offset="52%" stop-color="#db2777" />
+      <stop offset="100%" stop-color="#c2185b" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd6ec" stop-opacity="0.7" />
+      <stop offset="55%" stop-color="#e845bf" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#e2983d" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="gloss" x1="32" y1="0" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="gold" x1="26" y1="8" x2="38" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe999" />
+      <stop offset="100%" stop-color="#e2983d" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle matching the app's Pink/Gold dark-neon identity -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="url(#rim)" stroke-width="2" />
+  <rect x="2" y="2" width="60" height="44" rx="16" fill="url(#gloss)" />
+
+  <!-- Subtle animated creative sparkle above the open book -->
+  <g transform="translate(32 14.5)">
+    <g>
+      <path
+        d="M0 -6.2 C0.7 -1.8, 1.8 -0.7, 6.2 0 C1.8 0.7, 0.7 1.8, 0 6.2 C-0.7 1.8, -1.8 0.7, -6.2 0 C-1.8 -0.7, -0.7 -1.8, 0 -6.2 Z"
+        fill="url(#gold)"
+      >
+        <animate attributeName="opacity" values="0.85;1;0.85" dur="2.8s" repeatCount="indefinite" />
+      </path>
+      <animateTransform
+        attributeName="transform"
+        type="scale"
+        values="0.94;1.08;0.94"
+        dur="2.8s"
+        repeatCount="indefinite"
+      />
+    </g>
+  </g>
+
+  <!-- Open picture book emblem (derived from the app's BookOpen icon) -->
+  <path
+    d="M32 25.5 C27.5 22, 21 21.5, 13.5 22.8 L13.5 46.2 C21 44.8, 27.5 45.6, 32 49.5 C36.5 45.6, 43 44.8, 50.5 46.2 L50.5 22.8 C43 21.5, 36.5 22, 32 25.5 Z"
+    fill="rgba(255,255,255,0.22)"
+    stroke="#ffffff"
+    stroke-width="4.4"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <path
+    d="M32 25.5 L32 49.5"
+    stroke="#ffffff"
+    stroke-width="4.2"
+    stroke-linecap="round"
+  />
+</svg>
