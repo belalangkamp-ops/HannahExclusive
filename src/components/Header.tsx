@@ -32,9 +32,15 @@ export function Header({ activeView, onNavigate, onCreateBook }: HeaderProps) {
             setMobileMenuOpen(false);
             onNavigate('home');
           }}
-          className="font-display shrink-0 whitespace-nowrap text-xl font-light italic tracking-tight text-white transition-colors hover:text-[#F9A8D4]"
+          className="font-display inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xl font-light italic tracking-tight text-white transition-colors hover:text-[#F9A8D4]"
         >
-          HannahExclusive
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.svg`}
+            alt=""
+            aria-hidden="true"
+            className="h-7 w-7 shrink-0 rounded-lg shadow-[0_0_12px_rgba(232,69,191,0.45)]"
+          />
+          <span>HannahExclusive</span>
         </button>
 
         <nav

@@ -790,8 +790,14 @@ export default function App() {
 
         <footer className="no-print border-t border-white/10 bg-[#0F101A]/90 backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 font-sans text-xs text-[#B4BBCB] sm:px-6 lg:px-8">
-            <p className="font-display text-base font-light italic text-white">
-              HannahExclusive
+            <p className="font-display inline-flex items-center gap-2 text-base font-light italic text-white">
+              <img
+                src={`${import.meta.env.BASE_URL}favicon.svg`}
+                alt=""
+                aria-hidden="true"
+                className="h-6 w-6 shrink-0 rounded-md shadow-[0_0_10px_rgba(232,69,191,0.35)]"
+              />
+              <span>HannahExclusive</span>
             </p>
             <p>
               Lokal im Browser gespeichert · Kein Konto nötig · Jederzeit erweiterbar
