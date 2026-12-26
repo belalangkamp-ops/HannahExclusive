@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Download, Info, Lightbulb, Palette, Upload } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, ExternalLink, Info, Lightbulb, Palette, RefreshCw, Upload } from 'lucide-react';
 import { HERO_STUDIO_IMAGE } from '../data/imageCatalog';
 import { STUDIO_MODULES } from '../modules/registry';
 import type {
@@ -188,6 +188,38 @@ export function HomeHub({
                 }}
               />
             </label>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col justify-between gap-4 border-t border-white/10 pt-4 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <RefreshCw
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#F783AC]"
+              aria-hidden="true"
+            />
+            <div>
+              <h2 className="font-sans text-sm font-semibold text-white">
+                Updates &amp; Deploy-Status
+              </h2>
+              <p className="mt-0.5 font-sans text-xs leading-relaxed text-[#C5CAD8] sm:text-sm">
+                Zeigt auf GitHub Actions, wann das letzte Update lief und ob die neueste Version erfolgreich bereitgestellt wurde
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
+            <a
+              href="https://github.com/belalangkamp-ops/HannahExclusive/actions/workflows/deploy.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#454965] bg-[#25283A] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#E845BF] hover:bg-[#2F334A]"
+            >
+              <span>Status prüfen</span>
+              <ExternalLink className="h-3.5 w-3.5 text-[#F783AC]" aria-hidden="true" />
+            </a>
+            <span className="font-mono text-[11px] text-[#B4BBCB]">
+              {`Version: #${import.meta.env.VITE_APP_VERSION || 'lokal'}`}
+            </span>
           </div>
         </div>
       </section>

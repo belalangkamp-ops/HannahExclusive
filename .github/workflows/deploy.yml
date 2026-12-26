@@ -30,6 +30,8 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Build production bundle
+        env:
+          VITE_APP_VERSION: ${{ github.run_number }}
         run: npm run build
 
       - name: Setup Pages
